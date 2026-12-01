@@ -29,7 +29,7 @@
   ]},
   insert:{label:'Insert',title:'Insert: sisip pada posisi atau hubungan tertentu',definition:'Insert dibedakan dari add: targetnya suatu posisi atau hubungan, bukan sekadar ujung akhir. Tidak semua struktur mengizinkan sisip bebas; batasan ini justru menjaga aturan stack dan queue.',rows:[
    ['Array','Sisip pada indeks i','O(n)','Geser n − i elemen ke kanan sebelum mengisi slot i. Jika kapasitas penuh, array tetap tidak dapat menerima elemen baru.'],
-   ['Linked list','Sisip setelah node pada posisi i','O(n) total*','Menemukan posisi dari head O(n); penyambungan pointer O(1). Jika pointer node pendahulu sudah tersedia, seluruh penyisipan O(1).'],
+   ['Linked list','Sisip pada indeks i','O(n) total*','Menemukan pendahulu dari head O(n); penyambungan pointer O(1). Sisip di head atau tail dengan pointer yang tersedia O(1). Jika pendahulu sudah diketahui, sisip juga O(1).'],
    ['Stack','Sisip di tengah','Bukan operasi dasar','Stack hanya mengizinkan push di top. Menyisipkan ke tengah membutuhkan operasi tambahan dan bukan jaminan O(1) dari antarmuka stack.'],
    ['Queue','Sisip di tengah','Bukan operasi dasar','Queue biasa hanya menambah di rear. Sisip bebas akan mengubah kebijakan antrean FIFO.'],
    ['Tree / BST','Sisip nilai pada cabang yang benar','O(h)','Sama dengan add untuk BST: posisi ditentukan oleh perbandingan nilai, bukan indeks yang dipilih bebas.'],
@@ -50,6 +50,7 @@
   controls.innerHTML=Object.entries(operations).map(([id,x])=>`<button type="button" role="tab" id="compare-tab-${id}" aria-selected="${id===key}" tabindex="${id===key?0:-1}" aria-controls="compare-panel" data-operation="${id}" class="compare-tab ${id===key?'selected':''}">${x.label}</button>`).join('');
   panel.setAttribute('aria-labelledby',`compare-tab-${key}`);
   panel.innerHTML=`<h3>${op.title}</h3><p class="operation-definition">${op.definition}</p><div class="table-wrap"><table class="comparison-table"><caption>Perbandingan ${op.label.toLowerCase()} pada enam struktur data</caption><thead><tr><th scope="col">Struktur</th><th scope="col">Operasi yang dimaksud</th><th scope="col">Biaya waktu</th><th scope="col">Mengapa & syaratnya</th></tr></thead><tbody>${op.rows.map(row=>`<tr><th scope="row">${row[0]}</th><td data-label="Operasi">${row[1]}</td><td data-label="Biaya waktu"><span class="complexity ${row[2].startsWith('Bukan')?'restricted':''}">${row[2]}</span></td><td data-label="Mengapa & syaratnya">${row[3]}</td></tr>`).join('')}</tbody></table></div>`;
+  document.dispatchEvent(new CustomEvent('comparison-operation',{detail:{key}}));
   if(moveFocus)document.querySelector(`#compare-tab-${key}`).focus();
  }
  controls.addEventListener('click',e=>{const b=e.target.closest('[data-operation]');if(b)renderOperation(b.dataset.operation,true);});
