@@ -1,0 +1,19 @@
+/* Keep overflowing visualizations reachable from their first element. */
+.stage{justify-content:flex-start}
+.nodes{min-width:max-content;margin-inline:auto}
+.stack-nodes,.stage svg{margin-inline:auto}
+.hero-art{padding-bottom:18px}
+.art-caption{bottom:17px;font-size:12px}
+.hero p{font-size:16px}
+.lab-header p,.lab-bottom p,.explain p,.principles p,.quiz-card p,.quiz-intro p{font-size:14px}
+.controls label,.controls button,.controls input,.controls select,.explain strong,.lab-bottom h4,.answer{font-size:14px}
+.controls input,.controls select,.controls button{height:40px}
+.stage svg{min-width:270px}
+@media(max-width:720px){
+ .controls{gap:8px}
+ .controls button{font-size:13px}
+ .controls label{font-size:12px}
+ .explain p{font-size:13px}
+ .hero-art{padding-bottom:0}
+ .art-caption{bottom:10px}
+}
