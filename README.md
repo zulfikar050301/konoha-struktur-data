@@ -8,6 +8,12 @@ https://konoha-struktur-data.pages.dev/
 
 Diterbitkan di Cloudflare Pages dengan Direct Upload. File website berada di direktori `dist/`; tidak ada proses build. Pembaruan repository GitHub tidak otomatis men-deploy: unggah isi `dist/` sebagai deployment produksi baru melalui dashboard Cloudflare Pages.
 
+## Video animasi dengan narasi
+
+[Tonton atau unduh video MP4](Konoha-Struktur-Data-Narasi-Indonesia.mp4)
+
+Video berdurasi sekitar 2 menit 10 detik, resolusi 720p, dengan narasi sintetis Bahasa Indonesia yang menjelaskan keenam struktur data.
+
 ## Jalankan
 
 Buka `dist/index.html` langsung di browser, atau jalankan dari direktori proyek:
